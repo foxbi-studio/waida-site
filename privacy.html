@@ -4,94 +4,250 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>歪答 · 隐私政策</title>
-<meta name="description" content="歪答隐私政策：完全离线、不收集个人信息、无账号无广告无 SDK。">
+<meta name="description" content="歪答隐私政策：完全离线运行，不收集、不上传个人信息；相机、麦克风与屏幕录制只在主动使用时工作，数据只保存在本机。">
+<meta name="theme-color" content="#f8f0e2">
 <link rel="icon" href="assets/icon.png">
 <style>
-  :root{--paper:#fbf3e3;--ink:#2a2118;--ink2:#5c4d3c;--red:#c8352a;--line:#e2d3b8;--gold:#d9a441}
+  :root{
+    --paper:#f8f0e2; --paper2:#f0e2ca; --card:#fffaf1;
+    --ink:#211812; --ink2:#5b4939; --mute:#8b7763;
+    --red:#c4372b; --gold:#d4a13d; --jade:#2f6c5b;
+    --line:rgba(63,44,24,.14); --line2:rgba(63,44,24,.24);
+    --serif:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC",Georgia,serif;
+    --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  }
   *{box-sizing:border-box}
-  body{margin:0;background:var(--paper);color:var(--ink);line-height:1.85;
-    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif}
-  .wrap{max-width:820px;margin:0 auto;padding:0 22px 70px}
-  .top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:20px 0;border-bottom:1px dashed var(--line)}
-  .brand{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;color:inherit}
-  .brand img{width:34px;height:34px;border-radius:10px}
-  .top nav a{color:var(--ink2);text-decoration:none;font-size:14px;margin-left:16px;border-bottom:1px dashed transparent}
-  .top nav a:hover{border-color:var(--ink2)}
-  h1{font-family:"Songti SC","Source Han Serif SC",Georgia,serif;font-size:34px;letter-spacing:2px;margin:34px 0 6px}
-  .meta{color:var(--ink2);font-size:14px;margin:0 0 26px}
-  h2{font-family:"Songti SC","Source Han Serif SC",Georgia,serif;font-size:21px;margin:34px 0 10px;letter-spacing:1px}
-  h2 span{color:var(--red);font-size:15px;margin-right:8px}
-  p,li{font-size:15.5px;color:#3a2f22}
-  ul{padding-left:22px}
-  li{margin:6px 0}
-  .box{background:rgba(255,255,255,.62);border:1px solid var(--line);border-left:4px solid var(--gold);
-    border-radius:12px;padding:16px 18px;margin:18px 0}
-  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px}
-  th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
-  th{background:rgba(217,164,65,.14);font-weight:700}
+  html{scroll-behavior:smooth}
+  body{margin:0; background:var(--paper); color:var(--ink); line-height:1.85; font-family:var(--sans); -webkit-font-smoothing:antialiased}
+  body::before{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+    background:
+      radial-gradient(50% 35% at 88% 0%, rgba(212,161,61,.18), transparent 70%),
+      radial-gradient(44% 34% at 2% 72%, rgba(196,55,43,.08), transparent 70%);
+  }
+  ::selection{background:var(--red); color:#fff7ea}
   a{color:var(--red)}
-  footer{margin-top:46px;padding-top:18px;border-top:1px dashed var(--line);color:var(--ink2);font-size:13.5px;display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-between}
+  header.top{position:sticky; top:0; z-index:50; background:rgba(248,240,226,.84); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); border-bottom:1px solid var(--line)}
+  .nav{max-width:1080px; margin:0 auto; padding:14px 24px; display:flex; align-items:center; justify-content:space-between; gap:16px; position:relative}
+  .brand{display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--ink); font-weight:800; font-size:18px}
+  .brand img{width:36px; height:36px; border-radius:11px; box-shadow:0 4px 12px rgba(49,32,14,.18)}
+  .nav-links{display:flex; align-items:center; gap:22px; font-size:13.5px; font-weight:700}
+  .nav-links a{color:var(--ink2); text-decoration:none}
+  .nav-links a:hover,.nav-links a.active{color:var(--red)}
+  .menu-btn{display:none; width:40px; height:40px; border:1px solid var(--line2); border-radius:12px; background:rgba(255,255,255,.45); align-items:center; justify-content:center; color:var(--ink); cursor:pointer}
+  .menu-btn svg{width:19px; height:19px}
+
+  .page{position:relative; z-index:1; max-width:1080px; margin:0 auto; padding:52px 24px 78px; display:grid; grid-template-columns:232px minmax(0,1fr); gap:52px}
+  .toc{position:sticky; top:92px; align-self:start; font-size:13px}
+  .toc .label{font-size:10.5px; letter-spacing:.2em; color:var(--mute); font-weight:800; margin-bottom:13px}
+  .toc a{display:block; color:var(--ink2); text-decoration:none; padding:6px 0 6px 12px; border-left:2px solid var(--line); line-height:1.4; transition:color .2s, border-color .2s}
+  .toc a:hover{color:var(--red); border-color:var(--red)}
+  .toc .back{display:inline-flex; margin-top:20px; font-weight:800; color:var(--red)}
+  .doc{min-width:0}
+  .eyebrow{display:inline-flex; align-items:center; gap:10px; font-size:11px; letter-spacing:.18em; color:var(--red); font-weight:800; text-transform:uppercase}
+  .eyebrow i{width:24px; height:1.5px; background:var(--red)}
+  h1{font-family:var(--serif); font-weight:700; font-size:clamp(42px,6vw,68px); line-height:1.05; letter-spacing:-.01em; margin:15px 0 16px}
+  .meta{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 26px}
+  .pill{font-size:11.5px; font-weight:700; color:var(--ink2); border:1px solid var(--line); background:rgba(255,255,255,.48); padding:5px 11px; border-radius:99px}
+  .pill.red{color:var(--red); border-color:rgba(196,55,43,.22); background:rgba(196,55,43,.07)}
+  .summary{border:1px solid rgba(212,161,61,.45); background:linear-gradient(150deg,rgba(212,161,61,.16),rgba(255,255,255,.42)); border-radius:18px; padding:19px 22px; margin:0 0 12px; font-size:15px; color:var(--ink2); line-height:1.8}
+  .summary strong{color:var(--red)}
+  section.doc-sec{padding:28px 0; border-top:1px solid var(--line); scroll-margin-top:86px}
+  section.doc-sec h2{font-family:var(--serif); font-weight:700; font-size:27px; line-height:1.2; margin:0 0 12px; letter-spacing:-.005em}
+  section.doc-sec h2 span{font-family:var(--sans); font-size:11px; letter-spacing:.14em; color:var(--red); font-weight:800; margin-right:11px; vertical-align:2px}
+  section.doc-sec p{margin:0 0 11px; color:var(--ink2); font-size:14.5px; line-height:1.85}
+  section.doc-sec ul{margin:6px 0 12px; padding-left:20px}
+  section.doc-sec li{margin:7px 0; color:var(--ink2); font-size:14.5px; line-height:1.8}
+  section.doc-sec strong{color:var(--ink)}
+  table{width:100%; border-collapse:separate; border-spacing:0; margin:14px 0 8px; font-size:13.5px; border:1px solid var(--line); border-radius:14px; overflow:hidden; background:rgba(255,255,255,.36)}
+  th,td{padding:11px 13px; text-align:left; vertical-align:top; border-bottom:1px solid var(--line)}
+  tr:last-child td{border-bottom:0}
+  th{background:rgba(196,55,43,.07); color:var(--ink); font-size:11.5px; letter-spacing:.08em}
+  td{color:var(--ink2)}
+  td:first-child{color:var(--ink); font-weight:800; white-space:nowrap}
+  .contact-card{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; border:1px solid var(--line); border-radius:16px; padding:17px 19px; background:rgba(255,255,255,.48); margin-top:14px}
+  .contact-card b{font-size:14.5px}
+  .contact-card a{font-weight:800; text-decoration:none; border-bottom:1px solid rgba(196,55,43,.35)}
+  footer{border-top:1px solid var(--line); padding:26px 24px 42px; color:var(--mute); font-size:12.5px; position:relative; z-index:1}
+  .foot{max-width:1080px; margin:0 auto; display:flex; flex-wrap:wrap; gap:12px 22px; justify-content:space-between}
+  .foot a{color:var(--ink2); text-decoration:none; margin-left:16px}
+  .foot a:hover{color:var(--red)}
+  @media (max-width:860px){
+    .page{grid-template-columns:1fr; gap:20px; padding-top:34px}
+    .toc{position:static; display:flex; flex-wrap:wrap; gap:7px; align-items:center}
+    .toc .label,.toc .back{display:none}
+    .toc a{border:1px solid var(--line); border-radius:99px; padding:5px 10px; font-size:12px; border-left-width:1px}
+    .nav-links{display:none; position:absolute; left:18px; right:18px; top:calc(100% + 8px); flex-direction:column; align-items:stretch; gap:0; background:rgba(255,250,241,.98); border:1px solid var(--line); border-radius:18px; padding:8px; box-shadow:0 20px 44px rgba(48,29,10,.16)}
+    .nav-links.open{display:flex}
+    .nav-links a{padding:11px 13px; border-radius:10px}
+    .nav-links a:hover{background:rgba(196,55,43,.07)}
+    .menu-btn{display:inline-flex}
+    table{display:block; overflow-x:auto}
+  }
+  @media (max-width:560px){
+    .nav{padding:13px 18px}
+    .page{padding:28px 18px 60px}
+    h1{font-size:40px}
+    .summary{padding:16px 16px; font-size:14px}
+    section.doc-sec h2{font-size:23px}
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="top">
+<header class="top">
+  <div class="nav">
     <a class="brand" href="index.html"><img src="assets/icon.png" alt="歪答">歪答</a>
-    <nav><a href="index.html">首页</a><a href="privacy.html">隐私政策</a><a href="terms.html">用户协议</a></nav>
-  </header>
-
-  <h1>歪答 · 隐私政策</h1>
-  <p class="meta">版本 1.0.0　｜　生效日期：2026 年 12 月 16 日　｜　适用应用：歪答（包名 com.xianxintang.waida）</p>
-
-  <div class="box">
-    <strong>一句话版本：</strong>歪答完全离线运行，不收集、不上传任何个人信息；相机与麦克风只在你主动开启录制时工作，音视频只留在你自己的设备里。
+    <nav class="nav-links" id="navLinks" aria-label="站点导航">
+      <a href="index.html">首页</a>
+      <a href="privacy.html" class="active">隐私政策</a>
+      <a href="terms.html">用户协议</a>
+      <a href="mailto:qq345243@gmail.com">联系我们</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="打开菜单" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
   </div>
+</header>
 
-  <h2><span>01</span>我们不收集个人信息</h2>
-  <p>歪答没有账号体系，不需要手机号、邮箱、位置、通讯录或任何身份信息。应用未申请网络访问权限，从技术上无法把数据传出去，也不含统计、推送、广告等第三方 SDK。</p>
+<div class="page">
+  <aside class="toc" aria-label="本页目录">
+    <div class="label">本页目录</div>
+    <a href="#s1">适用范围</a>
+    <a href="#s2">我们不收集什么</a>
+    <a href="#s3">权限与系统能力</a>
+    <a href="#s4">本机保存的数据</a>
+    <a href="#s5">存储位置与期限</a>
+    <a href="#s6">第三方与对外提供</a>
+    <a href="#s7">数据安全</a>
+    <a href="#s8">你的权利</a>
+    <a href="#s9">未成年人保护</a>
+    <a href="#s10">政策更新与联系</a>
+    <a class="back" href="index.html">← 返回官网首页</a>
+  </aside>
 
-  <h2><span>02</span>需要你授权的设备能力</h2>
-  <p>以下权限只有在你使用对应功能时才会申请，你可以随时在「设置 — 应用 — 歪答 — 权限」中关闭；关闭后其余玩法（念题、抢答、判题、计分）不受影响。</p>
-  <table>
-    <tr><th>权限</th><th>用在哪</th><th>数据去向</th></tr>
-    <tr><td>相机</td><td>首页与对局页的实时预览；开启录制时作为画面来源</td><td>仅本机内存与本地文件，不上传</td></tr>
-    <tr><td>麦克风</td><td>录制时同步录入现场声音</td><td>仅写入本地录像文件，不上传</td></tr>
-    <tr><td>震动</td><td>按键与判题反馈</td><td>无数据产生</td></tr>
-  </table>
+  <main class="doc">
+    <span class="eyebrow"><i></i>Legal · Privacy</span>
+    <h1>隐私政策</h1>
+    <div class="meta">
+      <span class="pill red">版本 1.0.0</span>
+      <span class="pill">生效日期：2026 年 12 月 22 日</span>
+      <span class="pill">适用：HarmonyOS 版歪答</span>
+      <span class="pill">包名 com.jian2248.waida</span>
+    </div>
 
-  <h2><span>03</span>录像文件怎么存放</h2>
-  <ul>
-    <li>成片先写入应用沙箱内的录像目录（应用私有空间，其他应用读不到）。</li>
-    <li>你在视频列表里选择保存时，系统会弹出保存确认框，由你确认后才复制一份到系统相册。</li>
-    <li>删除应用会一并清除沙箱内的录像；已复制到相册的副本由你在相册里自行管理。</li>
-  </ul>
+    <div class="summary">
+      <strong>一句话版本：</strong>歪答完全离线运行，不收集、不上传任何个人信息；相机、麦克风和系统录屏只在你主动开启时工作，画面、声音与录像只留在你自己的设备里。
+    </div>
 
-  <h2><span>04</span>本地设置</h2>
-  <p>人数、题数、时长、游戏模式、主题、提示开关等偏好只保存在本机的应用配置里，用于下次打开时恢复你的习惯；卸载应用即随之删除。</p>
+    <section class="doc-sec" id="s1">
+      <h2><span>01</span>适用范围与开发者</h2>
+      <p>本隐私政策适用于 HarmonyOS 版「歪答」（包名 <strong>com.jian2248.waida</strong>，下称「本应用」或「歪答」）。歪答是一款面向家庭、朋友聚会的离线中文抢答娱乐工具，由开发者 <strong>Fox-bi</strong>（下称「我们」）提供。</p>
+      <p>我们按照「最小必要、全部本机」的原则设计本应用：不设账号，不接服务器，不申请网络权限，也不集成任何统计、广告、推送或支付类第三方 SDK。</p>
+    </section>
 
-  <h2><span>05</span>未成年人保护</h2>
-  <p>歪答是家庭与朋友聚会用的娱乐工具，没有交友、私信、付费与个性化推荐，也不收集任何用户信息，因此不会收集儿童个人信息。建议未成年人在监护人陪同下使用录制功能。</p>
+    <section class="doc-sec" id="s2">
+      <h2><span>02</span>我们不收集你的个人信息</h2>
+      <p>使用歪答无需注册、登录或绑定手机号、邮箱、社交账号。我们<strong>不收集</strong>以下信息：</p>
+      <ul>
+        <li>姓名、手机号、邮箱、身份证件等身份信息；</li>
+        <li>通讯录、短信、通话记录、剪贴板内容；</li>
+        <li>精确位置、相册中的其他照片与文件、应用安装列表；</li>
+        <li>IMEI、OAID 等设备标识符，以及任何用于画像、追踪或广告投放的数据。</li>
+      </ul>
+      <p>本应用未申请网络访问权限，在技术上无法把本机数据上传到外部服务器；我们也没有保存你任何个人信息的云端数据库。</p>
+    </section>
 
-  <h2><span>06</span>第三方共享与对外提供</h2>
-  <p>不存在。应用没有联网能力，也没有接入任何第三方服务，因此不会向任何第三方共享、转让或公开你的信息。</p>
+    <section class="doc-sec" id="s3">
+      <h2><span>03</span>设备权限与系统能力清单</h2>
+      <p>歪答仅在对应功能被你实际使用时才申请权限或调用系统能力，并可由你随时拒绝或撤回。拒绝后对应功能不可用，但念题、抢答、自动判题、计分等核心玩法仍可正常使用。</p>
+      <table>
+        <thead><tr><th>权限 / 能力</th><th>使用场景</th><th>数据去向</th></tr></thead>
+        <tbody>
+          <tr><td>相机</td><td>首页与对局页的实时预览；开启录制时作为画面来源，可选双摄、前摄、后摄或关闭。</td><td>仅在设备内存预览与写入本地录像，不上传。</td></tr>
+          <tr><td>麦克风</td><td>开启「录进声音」并录制时，把现场声音同步录入视频音轨。</td><td>仅写入本地视频文件，不上传、不做语音识别。</td></tr>
+          <tr><td>震动</td><td>按键与判题时的触觉反馈。</td><td>不产生、不保存任何数据。</td></tr>
+          <tr><td>系统屏幕录制</td><td>开启录像后录制对局画面与声音，并与相机画面合成成片；每次开始前由 HarmonyOS 系统弹出确认窗，需你明确允许。</td><td>仅保存至应用私有沙箱目录。</td></tr>
+          <tr><td>保存与分享</td><td>仅当你主动选择「保存到相册」或「分享」时，调起系统保存框或系统分享面板，由你选择目标位置或应用。</td><td>由 HarmonyOS 系统组件完成；歪答不会浏览或读取你的其他相册内容。</td></tr>
+        </tbody>
+      </table>
+      <p>你可以在系统「设置 → 应用 → 歪答 → 权限」中随时关闭相机、麦克风权限；屏幕录制每次均需系统弹窗确认，无法后台静默开启。</p>
+    </section>
 
-  <h2><span>07</span>你的权利</h2>
-  <ul>
-    <li>随时在系统设置里撤回相机、麦克风权限。</li>
-    <li>在应用内视频列表中删除单条录像，或直接卸载应用清空全部本地数据。</li>
-    <li>对本政策有疑问，可通过下方邮箱联系我们。</li>
-  </ul>
+    <section class="doc-sec" id="s4">
+      <h2><span>04</span>仅保存在本机的数据</h2>
+      <ul>
+        <li><strong>设置与偏好：</strong>人数、题数、时长、游戏模式、镜头档位、界面主题、录音与震动开关、题卡样式等，保存在本机应用配置中，用于下次打开恢复习惯。</li>
+        <li><strong>对局记录：</strong>局内计分、跳过题数等临时统计，仅用于当局结算与展示。</li>
+        <li><strong>录像与缩略图：</strong>成片先写入应用私有沙箱的录像目录（<code>filesDir/records</code>），其他应用无法直接读取；缩略图同样保存在应用沙箱。</li>
+        <li><strong>回收站：</strong>在应用内删除的录像会先移入应用内回收站，方便你在 7 天内恢复；超过 7 天的回收站内容会在应用下次启动时自动清理，清空回收站或彻底删除后不可恢复。</li>
+        <li><strong>状态标记：</strong>是否已阅读同意协议、是否看过权限说明等本地标记，用于避免重复打扰。</li>
+      </ul>
+      <p>上述数据不会同步到任何云端，我们无法访问、读取、导出或替你恢复。</p>
+    </section>
 
-  <h2><span>08</span>政策更新</h2>
-  <p>功能变化导致处理方式改变时，我们会更新本页并提升版本号；重大变化会在应用内首次启动时以弹窗提示。</p>
+    <section class="doc-sec" id="s5">
+      <h2><span>05</span>存储位置与保存期限</h2>
+      <p>所有数据仅存储在你的设备本地。保存期限以你的主动操作为准：删除录像、清空回收站、在设置中「恢复默认设置」或卸载本应用时，对应数据会被删除；卸载后应用沙箱与本地设置由系统一并清除。已由你保存到系统相册的副本，需要在相册中自行管理。</p>
+    </section>
 
-  <h2><span>09</span>联系我们</h2>
-  <p>开发者：Fox-bi　｜　邮箱：<a href="mailto:qq345243@gmail.com">qq345243@gmail.com</a></p>
+    <section class="doc-sec" id="s6">
+      <h2><span>06</span>第三方 SDK 与对外提供</h2>
+      <p>歪答不集成任何第三方统计、广告、推送、支付、社交或崩溃上报 SDK，不向任何第三方出售、出租、共享或公开你的信息。</p>
+      <p>仅当你主动点击「分享」时，系统分享面板会把该视频文件交给你选择的应用或平台处理；该接收方对文件的处理适用其自身的隐私政策，与歪答无关。</p>
+    </section>
 
-  <footer>
-    <span>© 2026 歪答　协议版本 1.0.0</span>
-    <span><a href="index.html">返回首页</a> · <a href="terms.html">用户协议</a></span>
-  </footer>
+    <section class="doc-sec" id="s7">
+      <h2><span>07</span>数据安全</h2>
+      <p>我们通过系统沙箱隔离、按需授权、最小化存储等方式保护本机数据。由于数据只保存在你的设备上，设备丢失、被他人使用或系统被破解可能导致本地文件被查看；请你设置锁屏密码并妥善保管设备，重要录像可自行另行备份。</p>
+    </section>
+
+    <section class="doc-sec" id="s8">
+      <h2><span>08</span>你的权利与操作路径</h2>
+      <ul>
+        <li>在系统设置中随时撤回相机、麦克风权限。</li>
+        <li>在应用内「视频」中播放、重命名、多选删除录像；在回收站中恢复或彻底删除，亦可清空回收站。</li>
+        <li>在「设置 → 恢复默认设置」中重置全部偏好，或直接卸载歪答以清除全部本地数据。</li>
+        <li>因本应用不收集云端数据，无需另行申请查询、导出或删除云端信息。</li>
+      </ul>
+    </section>
+
+    <section class="doc-sec" id="s9">
+      <h2><span>09</span>未成年人保护</h2>
+      <p>歪答是家庭与朋友聚会用的娱乐工具，不含付费、广告、陌生人社交与外部链接，也不收集任何用户信息，因此不会收集儿童个人信息。未满 14 周岁的未成年人应在监护人陪同阅读本政策并使用本应用；监护人应指导未成年人合理使用，并注意在录制他人（尤其是未成年人）影像前取得本人及监护人同意。</p>
+    </section>
+
+    <section class="doc-sec" id="s10">
+      <h2><span>10</span>政策更新与联系我们</h2>
+      <p>当功能调整或法律法规变化导致数据处理方式改变时，我们会更新本页并提升版本号；涉及你权利的重要变更，会在应用内以弹窗等方式再次提示并征得你的同意。</p>
+      <p>如对本政策有疑问、意见或投诉，可通过应用商店（AppGallery）歪答详情页公示的联系方式，或直接发送邮件联系我们，我们会在合理期限内答复。</p>
+      <div class="contact-card">
+        <div><b>开发者：Fox-bi</b><br><span style="color:var(--mute);font-size:12.5px">歪答 · HarmonyOS</span></div>
+        <a href="mailto:qq345243@gmail.com">qq345243@gmail.com</a>
+      </div>
+    </section>
+  </main>
 </div>
+
+<footer>
+  <div class="foot">
+    <span>© 2026 歪答 · 隐私政策 v1.0.0 · 生效日期 2026 年 12 月 22 日</span>
+    <span><a href="index.html" style="margin-left:0">首页</a><a href="terms.html">用户协议</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var btn = document.getElementById('menuBtn'), nav = document.getElementById('navLinks');
+  if (btn && nav) {
+    btn.addEventListener('click', function(){
+      var open = nav.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    nav.addEventListener('click', function(e){
+      if (e.target.closest('a')) { nav.classList.remove('open'); btn.setAttribute('aria-expanded','false'); }
+    });
+  }
+})();
+</script>
 </body>
 </html>
